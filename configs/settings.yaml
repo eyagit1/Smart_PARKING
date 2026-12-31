@@ -20,3 +20,9 @@ tracker:
 counting:
   margin_ratio: 0.01      # distance past the line needed to count, relative to image height
   confirm_frames: 3       # consecutive frames needed beyond that distance
+
+occupancy:
+  footprint_ratio: 0.6         # lower share of the box used as the vehicle's ground area
+  min_overlap: 0.4             # share of the space that must be covered
+  occupied_after_seconds: 2.0  # ignores vehicles that only drive past
+  free_after_seconds: 3.0      # ignores short detection losses
