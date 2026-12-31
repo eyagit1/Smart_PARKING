@@ -63,7 +63,8 @@ data/
 ├── raw/                            # original videos (not in Git)
 └── annotations/
     ├── tracking/<video_id>/gt/     # gt.txt and labels.txt (in Git)
-    └── counting/<video_id>.csv     # entry and exit events (in Git)
+    ├── counting/<video_id>.csv     # entry and exit events (in Git)
+    └── occupancy/<video_id>.csv    # occupied periods of each space (in Git)
 ```
 
 Videos stay in `data/raw/` and the split is recorded in `videos.csv`. This avoids large duplicate copies and keeps a single source of truth.
@@ -134,7 +135,17 @@ video_id,line_id,event_type,timestamp_seconds
 
 Predictions will match a real event of the same type and line within ±1 second. This tolerance is fixed now, before seeing any result.
 
-### 4.4 Workflow and quality control
+### 4.4 Occupied spaces: CSV
+
+One row per occupied period, for the full clip:
+
+```csv
+space_id,start_seconds,end_seconds
+```
+
+`space_id` must match the scene file. Use 0 as the start if the vehicle is already there, and the duration of the clip as the end if it is still there. A vehicle that only drives past is not an occupied period.
+
+### 4.5 Workflow and quality control
 
 1. Create a CVAT task with the four labels and the clip.
 2. Annotate 10-20 seconds that contain movement, for at least one validation clip and the two test clips.
