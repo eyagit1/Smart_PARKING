@@ -1,0 +1,10 @@
+[server]
+address = "localhost"  # not visible from other computers
+maxUploadSize = 1000
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#257de0"
