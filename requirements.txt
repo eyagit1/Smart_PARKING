@@ -1,0 +1,11 @@
+# Python 3.11, Windows or Linux.
+# The CUDA 12.6 build of PyTorch also runs on machines without an NVIDIA GPU.
+--extra-index-url https://download.pytorch.org/whl/cu126
+
+torch==2.9.1+cu126
+torchvision==0.24.1+cu126
+ultralytics==8.4.268
+opencv-python>=4.10,<5
+lap==0.5.14
+PyYAML==6.0.3
+pytest==9.1.1

@@ -1,0 +1,13 @@
+# Vision engine settings. Read by the code from Phase 3 onwards.
+# Threshold values are starting points, to be tuned on validation videos only.
+
+detector:
+  model: models/yolo11n.pt
+  device: auto            # auto = GPU if available, otherwise CPU
+  image_size: 640
+  confidence: 0.25
+  iou: 0.7                # non-maximum suppression threshold
+  classes: [2, 3, 5, 7]   # COCO: car, motorcycle, bus, truck
+
+tracker:
+  type: bytetrack         # bytetrack or botsort
