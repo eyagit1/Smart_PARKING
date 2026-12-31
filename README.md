@@ -4,7 +4,7 @@ Fifth-year semester project (Computer Science, Data Science): Visual Tracking & 
 
 The application analyses parking videos to track vehicles, count entries and exits, identify occupied and available spaces, and produce statistics.
 
-**Status:** Phase 1, project structure and environment. No application feature is implemented yet.
+**Status:** Phase 2, dataset plan and annotation formats. No application feature is implemented yet.
 
 ## Installation (Windows, PowerShell)
 
@@ -29,6 +29,9 @@ python -c "import torch, cv2, ultralytics; print(torch.__version__, cv2.__versio
 | Path | Content | Owner |
 |---|---|---|
 | `configs/settings.yaml` | Detection and tracking settings | Student 1 |
+| `data/videos.csv` | List of videos with split and filming conditions | Both |
+| `data/annotations/` | Evaluation annotations | Both |
+| `docs/DATASET.md` | Dataset plan, filming guide, annotation formats | Student 1 |
 | `src/vision/` | Detection, tracking, trajectories, entry/exit counting | Student 1 |
 | `src/shared/` | Data schemas shared by both parts | Both |
 | `src/parking/` (reserved) | Space polygons, occupancy, duration, statistics | Student 2 |
