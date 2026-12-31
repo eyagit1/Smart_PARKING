@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from evaluation import evaluate_counting, evaluate_detection, evaluate_tracking
+from evaluation import evaluate_counting, evaluate_detection, evaluate_occupancy, evaluate_tracking
 from evaluation.common import FrameTruth, Video, iou_matrix, load_boxes, load_videos
 from src.vision.detector import Detection
 
@@ -91,3 +91,13 @@ def test_leakage_is_refused(tmp_path):
         load_videos("test", path)
     path.write_text(header + "A,a.mp4,validation,S1,,\nB,b.mp4,test,S2,,\n")
     assert [v.video_id for v in load_videos("test", path)] == ["B"]
+
+
+def test_occupancy():
+    periods = {"P1": [(0.0, 5.0), (8.0, 9.0)]}
+    counts = evaluate_occupancy.compare(periods, 3, {"P1": True, "P2": True})
+    counts += evaluate_occupancy.compare(periods, 6, {"P1": False, "P2": False})
+    counts += evaluate_occupancy.compare(periods, 8.5, {"P1": False, "P2": False})
+    m = evaluate_occupancy.compute_metrics(counts)
+    assert m["accuracy"] == pytest.approx(4 / 6)
+    assert (m["precision"], m["recall"]) == (0.5, 0.5)
