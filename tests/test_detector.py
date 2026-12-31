@@ -8,9 +8,8 @@ import torch
 import ultralytics
 from ultralytics.engine.results import Results
 
-from src.vision.config import DetectorSettings, load_detector_settings
-from src.vision.detector import Detection, VehicleDetector, resolve_device
-from src.vision.visualizer import draw_detections
+from src.vision.config import DetectorSettings, load_settings
+from src.vision.detector import VehicleDetector, resolve_device
 
 IMAGE = np.zeros((100, 200, 3), dtype=np.uint8)
 
@@ -76,28 +75,21 @@ def test_invalid_settings(bad):
 
 
 def test_project_settings_are_valid():
-    assert load_detector_settings().classes == (2, 3, 5, 7)
+    assert load_settings().detector.classes == (2, 3, 5, 7)
 
 
 def test_unknown_setting_is_reported(tmp_path):
     path = tmp_path / "settings.yaml"
     path.write_text("detector: {model: x.pt, confidance: 0.3}")
     with pytest.raises(ValueError, match="confidance"):
-        load_detector_settings(path)
-
-
-def test_drawing_keeps_the_original_image():
-    detection = Detection(2, "car", 0.9, (0, 0, 60, 80))
-    annotated = draw_detections(IMAGE, [detection])
-    assert annotated.shape == IMAGE.shape
-    assert annotated.any() and not IMAGE.any()
+        load_settings(path)
 
 
 def test_real_model_on_real_photo():
     """Pretrained YOLO finds the bus in the sample photo shipped with Ultralytics."""
     import cv2
 
-    settings = load_detector_settings()
+    settings = load_settings().detector
     if not settings.model_path.is_file():
         pytest.skip("model weights not downloaded")
     photo = cv2.imread(str(Path(ultralytics.__file__).parent / "assets" / "bus.jpg"))

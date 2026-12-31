@@ -1,14 +1,22 @@
-# Vision engine settings. Read by the code from Phase 3 onwards.
+# Application settings.
 # Threshold values are starting points, to be tuned on validation videos only.
 
 detector:
   model: models/yolo11n.pt
   device: auto            # auto = GPU if available, otherwise CPU
   image_size: 640
-  confidence: 0.25
+  confidence: 0.25        # needed to start following a vehicle
   iou: 0.7                # non-maximum suppression threshold
   agnostic_nms: true      # one box per vehicle, even if two classes match (car and truck)
   classes: [2, 3, 5, 7]   # COCO: car, motorcycle, bus, truck
 
 tracker:
   type: bytetrack         # bytetrack or botsort
+  low_confidence: 0.1     # weaker detections can only extend an existing track
+  match_threshold: 0.8    # higher accepts a larger gap between prediction and detection
+  max_lost_seconds: 2.0   # keep the ID of a hidden vehicle for this long
+  trajectory_points: 60   # positions kept per vehicle
+
+counting:
+  margin_ratio: 0.01      # distance past the line needed to count, relative to image height
+  confirm_frames: 3       # consecutive frames needed beyond that distance
