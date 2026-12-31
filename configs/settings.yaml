@@ -7,6 +7,7 @@ detector:
   image_size: 640
   confidence: 0.25
   iou: 0.7                # non-maximum suppression threshold
+  agnostic_nms: true      # one box per vehicle, even if two classes match (car and truck)
   classes: [2, 3, 5, 7]   # COCO: car, motorcycle, bus, truck
 
 tracker:

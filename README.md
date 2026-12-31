@@ -4,7 +4,7 @@ Fifth-year semester project (Computer Science, Data Science): Visual Tracking & 
 
 The application analyses parking videos to track vehicles, count entries and exits, identify occupied and available spaces, and produce statistics.
 
-**Status:** Phase 2, dataset plan and annotation formats. No application feature is implemented yet.
+**Status:** Phase 3, vehicle detection. Tracking and entry/exit counting are not implemented yet.
 
 ## Installation (Windows, PowerShell)
 
@@ -24,10 +24,36 @@ python -c "import torch, cv2, ultralytics; print(torch.__version__, cv2.__versio
 
 `CUDA: False` is acceptable: the project then runs on the CPU, more slowly.
 
+## Model weights
+
+Download the official pretrained YOLO11n weights (about 5.4 MB) from the project folder:
+
+```powershell
+New-Item -ItemType Directory -Force models
+Invoke-WebRequest https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo11n.pt -OutFile models/yolo11n.pt
+```
+
+## Usage
+
+Detect vehicles in a video and export an annotated copy to `outputs/`:
+
+```powershell
+python main.py --source data/raw/P01_S01_C01.mp4
+```
+
+Useful options: `--device cpu`, `--max-frames 100`, `--output outputs/test.mp4`. Use `--source 0` for a camera and stop with Ctrl+C.
+
+Run the tests:
+
+```powershell
+python -m pytest
+```
+
 ## Structure
 
 | Path | Content | Owner |
 |---|---|---|
+| `main.py` | Command line demonstration | Student 1 |
 | `configs/settings.yaml` | Detection and tracking settings | Student 1 |
 | `data/videos.csv` | List of videos with split and filming conditions | Both |
 | `data/annotations/` | Evaluation annotations | Both |
